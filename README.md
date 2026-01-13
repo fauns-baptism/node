@@ -10,6 +10,42 @@ Base is a secure, low-cost, developer-friendly Ethereum L2 built on Optimism's [
 [![Twitter Base](https://img.shields.io/twitter/follow/Base?style=social)](https://x.com/Base)
 [![Farcaster Base](https://img.shields.io/badge/Farcaster_Base-3d8fcc)](https://farcaster.xyz/base)
 
+## Environment configuration notes
+
+The node is configured using network-specific environment files.
+
+Supported files:
+- `.env.mainnet`
+- `.env.sepolia`
+
+Only one network should be active at a time. Make sure you are using the correct file before starting Docker Compose.
+
+### Required L1 configuration
+
+The following variables are required and must point to a fully synced Ethereum L1 node:
+
+- `OP_NODE_L1_ETH_RPC`
+- `OP_NODE_L1_BEACON`
+- `OP_NODE_L1_BEACON_ARCHIVER`
+
+If any of these values are missing or invalid, the node will fail during startup.
+
+### Execution client selection
+
+The repository supports multiple execution clients:
+- reth
+- geth
+- nethermind
+
+Ensure that only one execution client is enabled at a time and that its data directory has sufficient disk space.
+
+## Troubleshooting
+
+### Node does not start
+- Verify the correct `.env` file is being used
+- Check that all required `OP_NODE_L1_*` variables are set
+- Inspect container logs using:
+
 ## Quick Start
 
 1. Ensure you have an Ethereum L1 full node RPC available
